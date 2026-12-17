@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Noto Sans Thai', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0d14;
+    color: #f3efe6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.95);
+  }
+}
+
+.animate-damage-pop {
+  animation: floatUpFade 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cutInSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(8px) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px) scale(1.03);
+  }
+}
+
+.animate-cut-in {
+  animation: cutInSlide 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes parryRingShrink {
+  0% {
+    transform: scale(1.85);
+    opacity: 0.25;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+}
+
+.animate-parry-ring {
+  animation: parryRingShrink 0.85s linear forwards;
+}
+
+@keyframes idleFloatSprite {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-sprite-float {
+  animation: idleFloatSprite 2.8s ease-in-out infinite;
+}
+
+/* Custom scrollbar for portfolio lore/skill scroll areas */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 3px;
+}

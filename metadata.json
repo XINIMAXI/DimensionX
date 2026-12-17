@@ -1,0 +1,6 @@
+{
+  "name": "Solaris Chronicles — HD-2D Expedition",
+  "description": "2.5D HD-2D pixel-art turn-based RPG battle simulator and character portfolio inspired by Octopath Traveler and Clair Obscur: Expedition 33.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
